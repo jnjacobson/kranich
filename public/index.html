@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kranich</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cstyle%3Epath%7Bfill:%232563eb%7D@media(prefers-color-scheme:dark)%7Bpath%7Bfill:%2360a5fa%7D%7D%3C/style%3E%3Cpath opacity='.5' d='M13 20 11 2l7 18z'/%3E%3Cpath opacity='.8' d='M12 20 3 11l12 9zM3 11 .5 15 5 13zM18 20 30 10l-9 10z'/%3E%3Cpath d='M15 20 23 3l-3 17z'/%3E%3Cpath opacity='.7' d='M11 20h10l-5 7z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+<a class="brand" href="#/reviews"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path opacity=".5" d="M13 20 11 2l7 18z"/><path opacity=".8" d="M12 20 3 11l12 9zM3 11 .5 15 5 13zM18 20 30 10l-9 10z"/><path d="M15 20 23 3l-3 17z"/><path opacity=".7" d="M11 20h10l-5 7z"/></svg><span>Kranich</span></a>
+<nav class="tabs" id="tabs" aria-label="Gespeicherte Filter"></nav>
+<button id="refresh" type="button" aria-label="Jetzt aktualisieren" title="Jetzt aktualisieren"><span id="stamp"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></button>
+</header>
+<div class="shell">
+<div class="head">
+<p class="eyebrow"><span id="org"></span><i></i><span id="kind"></span></p>
+<h1 id="vt">Lädt …</h1>
+</div>
+<div class="tools">
+<p id="msg" role="status"></p>
+<p id="note" role="status" hidden><span></span><button id="undo" class="link" type="button">Rückgängig</button></p>
+<div class="tools-row">
+<div class="searchwrap"><label class="search" for="q"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><input id="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ac" aria-describedby="qerr" placeholder="Filter oder Text, z. B. author:… oder lines:&lt;100" aria-label="Filter und Suche" autocomplete="off" autocapitalize="off" spellcheck="false"><kbd>/</kbd></label><ul id="ac" role="listbox" aria-label="Vorschläge" hidden></ul></div>
+<button id="ftoggle" class="btn" type="button" aria-expanded="false" aria-controls="facets">Filter</button>
+<button id="reset" class="btn" type="button" hidden>Zurücksetzen</button>
+<span id="savewrap" class="pop" hidden><button id="save" class="btn" type="button" aria-expanded="false" aria-controls="savebox">Speichern</button><form id="savebox" hidden><label for="savename">Als Filter speichern</label><div class="saverow"><input id="savename" maxlength="30" placeholder="Name" autocomplete="off" required><button class="btn solid" type="submit">Speichern</button></div><p id="saveerr" role="alert"></p></form></span>
+<span class="sel"><select id="sort" aria-label="Sortierung">
+<option value="oldest">Älteste zuerst</option>
+<option value="newest">Neueste zuerst</option>
+<option value="smallest">Kleinste zuerst</option>
+<option value="largest">Größte zuerst</option>
+</select></span>
+</div>
+<p id="qerr" role="status"></p>
+</div>
+<aside id="facets" aria-label="Filter"></aside>
+<main id="list"></main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

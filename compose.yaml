@@ -1,0 +1,16 @@
+services:
+  kranich:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PORT:-8787}:8787"
+    volumes:
+      - ./public:/app/public:ro
+    environment:
+      ORG: ${ORG:?ORG is not set, see .env.example}
+      SKIP_REPOS: ${SKIP_REPOS:-}
+      REFRESH_MINUTES: ${REFRESH_MINUTES:-5}
+      LONG_LIVED_BRANCHES: ${LONG_LIVED_BRANCHES:-}
+      GENERATED_FILES: ${GENERATED_FILES:-}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-}
+      GH_TOKEN: ${GH_TOKEN:-}

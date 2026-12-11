@@ -1,0 +1,14 @@
+{
+  "name": "kranich",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "docker": "GH_TOKEN=$(gh auth token) docker compose up -d --build",
+    "docker:stop": "docker compose down"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
