@@ -93,6 +93,14 @@ h1 mark{background:var(--solid);color:var(--on-solid);border-radius:9px;padding:
 .saverow .btn{height:36px;border-radius:8px}
 .btn.solid{border-color:var(--solid);background:var(--solid);color:var(--on-solid)}
 .btn.solid:hover{background:color-mix(in srgb,var(--solid) 86%,var(--surface))}
+.btn.danger{border-color:var(--bad);background:var(--bad);color:#fff}
+.btn.danger:hover{background:color-mix(in srgb,var(--bad) 86%,var(--surface))}
+#confirm{width:min(380px,calc(100vw - 32px));padding:0;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);box-shadow:var(--float)}
+#confirm form{padding:20px}
+#confirm::backdrop{background:#0006}
+#confirm h2{margin:0 0 6px;font:600 16px/1.3 var(--body)}
+#confirm p{margin:0 0 18px;color:var(--muted);overflow-wrap:anywhere}
+.confirmrow{display:flex;justify-content:flex-end;gap:8px}
 .search{flex:1;display:flex;align-items:center;gap:10px;height:40px;padding:0 10px 0 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface);color:var(--faint);cursor:text}
 .search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
 .search svg{width:16px;height:16px;flex:none}

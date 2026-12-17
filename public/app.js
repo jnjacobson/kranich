@@ -453,17 +453,25 @@ function note(text,action){
   if(text)noteTimer=setTimeout(()=>note(""),10_000);
 }
 $("#undo").addEventListener("click",()=>undo?.());
+// Deleting a saved filter asks first, so there is no undo afterwards.
 $("#tabs").addEventListener("click",e=>{
-  const id=e.target.closest("[data-del]")?.dataset.del,i=saved.findIndex(t=>t.id===id);
+  const id=e.target.closest("[data-del]")?.dataset.del,f=saved.find(t=>t.id===id);
+  if(!f)return;
+  const dlg=$("#confirm");
+  $("#confirmtext").textContent=`„${f.name}“ (${f.q}) wird aus deinen Tabs entfernt.`;
+  dlg.returnValue="";
+  dlg.addEventListener("close",()=>{if(dlg.returnValue==="ok")remove(f.id)},{once:true});
+  dlg.showModal();
+});
+$("#confirm").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close("cancel")});
+function remove(id){
+  const i=saved.findIndex(t=>t.id===id);
   if(i<0)return;
   const [f]=saved.splice(i,1);
   store();
-  note(`Filter „${f.name}“ gelöscht.`,()=>{
-    if(!tabs().some(t=>t.id===f.id)){saved.splice(Math.min(i,saved.length),0,f);store()}
-    note("");go(f.id);
-  });
+  note(`Filter „${f.name}“ gelöscht.`);
   go("reviews");
-});
+}
 // Hiding is kept in this browser; a hidden PR stays reachable through `hidden:yes`.
 function setHidden(id,on,undone){
   on?hiddenPrs.add(id):hiddenPrs.delete(id);
@@ -489,7 +497,7 @@ addEventListener("hashchange",()=>{fromHash();closeSave();draw()});
 document.addEventListener("keydown",e=>{
   const a=document.activeElement;
   const typing=a&&(a.tagName==="TEXTAREA"||a.tagName==="SELECT"||(a.tagName==="INPUT"&&a.type!=="checkbox"));
-  if(e.key!=="/"||typing||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key!=="/"||typing||e.metaKey||e.ctrlKey||e.altKey||$("#confirm").open)return;
   e.preventDefault();
   // A trailing space, so that typing starts a new filter instead of extending the last one.
   if(state.q&&!/\s$/.test(state.q))input.value=state.q+=" ";
